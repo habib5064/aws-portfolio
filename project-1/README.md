@@ -1,6 +1,6 @@
 # Project 1: Secure AWS Account Baseline + Static Website on S3 & CloudFront
 
-> **Live site:** https://YOUR-DISTRIBUTION.cloudfront.net
+> **Live site:** https://YOUR-DISTRIBUTION.cloudfront.net (added after deployment)
 > **Services:** IAM · S3 · CloudFront · CloudWatch · SNS · AWS Budgets · CloudTrail
 > **Cost:** $0/month (Free Tier and always-free allowances)
 

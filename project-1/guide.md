@@ -43,7 +43,7 @@ Still as root: account name → **Account** → scroll to **IAM user and role ac
 
 ### A4. Create your everyday admin user
 1. Search **IAM** → **User groups → Create group** → name `Admins` → attach the policy **AdministratorAccess** → create.
-2. **Users → Create user** → name e.g. `areeb-admin` → tick **Provide user access to the AWS Management Console** → **I want to create an IAM user** → custom password → untick "must create new password" if you prefer → **Next** → add to group `Admins` → create.
+2. **Users → Create user** → name e.g. `habib-admin` → tick **Provide user access to the AWS Management Console** → **I want to create an IAM user** → custom password → untick "must create new password" if you prefer → **Next** → add to group `Admins` → create.
 3. **Copy the console sign-in URL** shown (`https://<account-id>.signin.aws.amazon.com/console`) and bookmark it.
 4. Open the user → **Security credentials** → **Assign MFA device** (same process as A2).
 5. Sign out of root and **sign in with the new user from now on**.
@@ -94,11 +94,11 @@ Click your `CreateUser` event and look at **who** did it, **when**, and **from w
 ## Part B: Host the website (about 60 min)
 
 ### B1. Prepare the files
-Download `site/index.html` and `site/error.html` from this project folder and edit the placeholders (your name, LinkedIn). There's a walkthrough of what the HTML means in the "Code explained" section at the bottom.
+Download `site/index.html` and `site/error.html` from this project folder (your name, GitHub and LinkedIn links are already filled in; edit anything you like). There's a walkthrough of what the HTML means in the "Code explained" section at the bottom.
 
 ### B2. Create a private S3 bucket
 1. Search **S3 → Create bucket**.
-2. Bucket type **General purpose**. Name: must be globally unique, lowercase, e.g. `areeb-portfolio-site-2026`.
+2. Bucket type **General purpose**. Name: must be globally unique, lowercase, e.g. `habib-portfolio-site-2026`. Bucket names are shared across every AWS account worldwide, so if this one is taken add a few digits (e.g. `habib-portfolio-site-2026-kl`). Use your real bucket name everywhere this guide says `habib-portfolio-site-2026`.
 3. **Object Ownership:** ACLs disabled (the default).
 4. **Block all public access: leave it ON.** ← This is the important part. Many old tutorials turn it off and enable "static website hosting". That approach is outdated and is the kind of thing a security review flags.
 5. Bucket Versioning: **Enable**. Then if you overwrite a file by accident, you can restore the old version.
@@ -108,7 +108,7 @@ Download `site/index.html` and `site/error.html` from this project folder and ed
 
 ### B3. Create the CloudFront distribution
 1. Search **CloudFront → Create distribution**. The wizard changes now and then. If it asks you to choose a **pricing plan**, pick **Free** or pay-as-you-go. Your traffic is well under the always-free allowance (1 TB and 10 million requests a month).
-2. **Origin domain:** pick your bucket from the dropdown (`areeb-portfolio-site-2026.s3.us-east-1.amazonaws.com`).
+2. **Origin domain:** pick your bucket from the dropdown (`habib-portfolio-site-2026.s3.us-east-1.amazonaws.com`).
    ⚠️ If it offers to "use website endpoint", **decline**. We want the REST endpoint so OAC works.
 3. **Origin access:** choose **Origin access control settings (recommended)** → **Create new OAC** → defaults → Create.
 4. **Viewer protocol policy:** *Redirect HTTP to HTTPS*.
@@ -196,7 +196,7 @@ Likely exam scenario: *"Serve S3 content globally, the bucket must not be public
 ## Code explained
 
 ### The bucket policy CloudFront generated
-```json
+```jsonc
 {
   "Version": "2012-10-17",                     // policy language version (always this date; it isn't today's date)
   "Statement": [{
@@ -204,7 +204,7 @@ Likely exam scenario: *"Serve S3 content globally, the bucket must not be public
     "Effect": "Allow",                          // Allow or Deny
     "Principal": { "Service": "cloudfront.amazonaws.com" },  // WHO: the CloudFront service
     "Action": "s3:GetObject",                   // WHAT: read a file (not list, not delete)
-    "Resource": "arn:aws:s3:::areeb-portfolio-site-2026/*",  // ON WHAT: every object in the bucket
+    "Resource": "arn:aws:s3:::habib-portfolio-site-2026/*",  // ON WHAT: every object in the bucket
     "Condition": {                              // ONLY IF...
       "StringEquals": {
         "AWS:SourceArn": "arn:aws:cloudfront::123456789012:distribution/E1ABCDEF"
