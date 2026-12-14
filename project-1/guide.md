@@ -107,6 +107,8 @@ Download `site/index.html` and `site/error.html` from this project folder (your 
 ✅ *Checkpoint:* open `index.html` → copy its **Object URL** → paste it into a browser. You should get **AccessDenied**. That's correct: nobody can read the bucket directly.
 
 ### B3. Create the CloudFront distribution
+> **Console update (Dec 2026):** the wizard is now simplified. Choose the **Free** flat-rate plan ($0/month, includes WAF and DDoS protection, 1M requests and 100 GB a month), pick the S3 bucket as origin, and keep "Grant CloudFront access to origin" (OAC). CloudFront writes the bucket policy for you. Afterwards, set **Default root object** under General → Settings → Edit, and check **Redirect HTTP to HTTPS** under Behaviors. The numbered steps below describe the older wizard and the pay-as-you-go plan (where WAF costs extra).
+
 1. Search **CloudFront → Create distribution**. The wizard changes now and then. If it asks you to choose a **pricing plan**, pick **Free** or pay-as-you-go. Your traffic is well under the always-free allowance (1 TB and 10 million requests a month).
 2. **Origin domain:** pick your bucket from the dropdown (`habib-portfolio-site-2026.s3.us-east-1.amazonaws.com`).
    ⚠️ If it offers to "use website endpoint", **decline**. We want the REST endpoint so OAC works.

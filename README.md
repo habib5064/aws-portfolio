@@ -7,7 +7,7 @@ Each project includes step-by-step build notes, a troubleshooting lab, and a map
 
 | # | Project | Key services | Status |
 |---|---------|--------------|--------|
-| 1 | [Secure account baseline + static site](project-1/) | IAM, S3, CloudFront, CloudWatch, SNS, Budgets | 🚧 In progress |
+| 1 | [Secure account baseline + static site](project-1/) ([live](https://djzn533tf053s.cloudfront.net)) | IAM, S3, CloudFront, CloudWatch, SNS, Budgets | ✅ Complete |
 | 2 | Custom VPC + monitored EC2 web server | VPC, EC2, SSM, CloudWatch | Planned |
 | 3 | Serverless support-ticket API | API Gateway, Lambda, DynamoDB, SNS | Planned |
 | 4 | Async triage + SLA breach alerts | SQS, Lambda, EventBridge, CloudWatch | Planned |
